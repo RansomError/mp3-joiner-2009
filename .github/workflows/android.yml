@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
@@ -25,6 +25,8 @@ jobs:
           gradle-version: '8.9'
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
       - name: Install Android platform and build tools
         run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
       - name: Build debug APK
@@ -36,3 +38,16 @@ jobs:
           path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 30
+      - name: Publish APK release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.0
+          name: MP3 Joiner 2009 v1.0.0
+          body: |
+            First build of MP3 Joiner 2009.
+            - Join multiple MP3 files without re-encoding.
+            - Choose output name and folder.
+            - Share the finished MP3 with other apps.
+          files: app/build/outputs/apk/debug/app-debug.apk
+          make_latest: true
+          overwrite_files: true
