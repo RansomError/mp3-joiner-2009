@@ -212,7 +212,7 @@ class MainActivity : Activity() {
     private fun renderTracks() {
         if (!::trackContainer.isInitialized) return
         trackContainer.removeAllViews()
-        countLabel.text = "\${tracks.size} TRACK\${if (tracks.size == 1) "" else "S"} SELECTED"
+        countLabel.text = "${tracks.size} TRACK${if (tracks.size == 1) "" else "S"} SELECTED"
         if (tracks.isEmpty()) {
             trackContainer.addView(text("No files yet. Tap + ADD MP3 or share files here.", 11, 0xFF89938F.toInt(), false).apply {
                 setPadding(dp(5), dp(10), dp(5), dp(10))
@@ -225,7 +225,7 @@ class MainActivity : Activity() {
                 gravity = Gravity.CENTER_VERTICAL
                 setPadding(dp(3), dp(4), dp(3), dp(4))
             }
-            row.addView(text("\${(index + 1).toString().padStart(2, '0')}.", 11, BLUE, true),
+            row.addView(text("${(index + 1).toString().padStart(2, '0')}.", 11, BLUE, true),
                 LinearLayout.LayoutParams(dp(29), ViewGroup.LayoutParams.WRAP_CONTENT))
             row.addView(text(track.name, 11, INK, false).apply { maxLines = 2 },
                 LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
@@ -290,7 +290,7 @@ class MainActivity : Activity() {
                     addTrack(uri)
                 }
                 renderTracks()
-                statusLabel.text = if (tracks.isEmpty()) "NO MP3 FILES SELECTED." else "\${tracks.size} TRACK(S) READY. CHECK THE ORDER BELOW."
+                statusLabel.text = if (tracks.isEmpty()) "NO MP3 FILES SELECTED." else "${tracks.size} TRACK(S) READY. CHECK THE ORDER BELOW."
             }
             REQUEST_PICK_FOLDER -> {
                 val uri = data.data ?: return
@@ -382,10 +382,10 @@ class MainActivity : Activity() {
                     ?: throw IllegalStateException("Could not open the output file for writing.")
                 BufferedOutputStream(output).use { out ->
                     selected.forEachIndexed { index, track ->
-                        mainHandler.post { statusLabel.text = "JOINING \${index + 1}/\${selected.size}: \${track.name}" }
+                        mainHandler.post { statusLabel.text = "JOINING ${index + 1}/${selected.size}: ${track.name}" }
                         contentResolver.openInputStream(track.uri)?.use { source ->
                             copyMp3Frames(source, out)
-                        } ?: throw IllegalStateException("Could not read \${track.name}")
+                        } ?: throw IllegalStateException("Could not read ${track.name}")
                     }
                     out.flush()
                 }
@@ -402,7 +402,7 @@ class MainActivity : Activity() {
                 mainHandler.post {
                     working = false
                     joinButton.isEnabled = true
-                    statusLabel.text = "ERROR: \${error.message ?: "Unknown error"}"
+                    statusLabel.text = "ERROR: ${error.message ?: "Unknown error"}"
                     toast("Could not join the selected files.")
                 }
             }
